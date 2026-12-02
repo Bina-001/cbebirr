@@ -1,4 +1,4 @@
-import 'package:cbebirrbybr7/screens/main_page.dart';
+import 'package:cbebirrbybr7/screens/lock_page.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -19,7 +19,7 @@ class MyApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: const MainPage(),
+      home: const LockPage(),
     );
   }
 }
