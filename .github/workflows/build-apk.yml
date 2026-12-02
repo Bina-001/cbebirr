@@ -18,10 +18,16 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.24.4"
+          flutter-version: "3.27.4"
           channel: stable
-          cache: true
+          cache: false
 
+      - name: Show versions
+        run: |
+          flutter --version
+          grep -n "font_awesome" pubspec.yaml
+
+      - run: flutter pub add font_awesome_flutter:10.7.0
       - run: flutter pub get
       - run: flutter build apk --release
 
