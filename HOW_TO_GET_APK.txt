@@ -1,0 +1,23 @@
+GET THE APK WITHOUT INSTALLING ANYTHING (uses GitHub's free build servers)
+
+1. Go to https://github.com/new and create a NEW repository (any name, Public or Private). Do not add a README.
+2. On the new empty repo page click "uploading an existing file".
+3. Unzip this project. Open the unzipped "app" folder, select EVERYTHING inside it
+   (including the hidden .github folder) and drag it into the GitHub page.
+   Click "Commit changes".
+   Tip: if .github does not upload, use GitHub Desktop or "git push" instead (see below).
+4. Click the "Actions" tab. A run called "Build APK" starts by itself (about 5-8 minutes).
+   If it does not start: Actions > Build APK > Run workflow.
+5. When it has a green tick, open the run, scroll to "Artifacts" and download "cbebirr-apk".
+   Unzip it -> app-release.apk
+6. Send app-release.apk to your phone and install it
+   (allow "Install unknown apps" when Android asks).
+
+Using git instead of the web upload:
+   cd app
+   git init
+   git add .
+   git commit -m "CBEBirr app"
+   git branch -M main
+   git remote add origin https://github.com/YOUR-NAME/YOUR-REPO.git
+   git push -u origin main
