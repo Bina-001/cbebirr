@@ -132,7 +132,7 @@ class _LockPageState extends State<LockPage> {
                   ],
                 ),
                 const SizedBox(height: 16),
-                const Text('Demo PIN: 1234  •  v1.2',
+                const Text('Demo PIN: 1234  •  v1.3',
                     style: TextStyle(color: Colors.white70, fontSize: 12)),
               ],
             ),

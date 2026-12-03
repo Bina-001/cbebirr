@@ -2,11 +2,14 @@ import 'package:cbebirrbybr7/constants.dart';
 import 'package:cbebirrbybr7/state/app_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 
 class ReceiptPage extends StatelessWidget {
   final AppTransaction tx;
   const ReceiptPage({super.key, required this.tx});
+
+  String get _qrData =>
+      'DEMO|${tx.ref}|${tx.amount.toStringAsFixed(2)}|${tx.title}';
 
   String get _headline =>
       tx.status == 'Completed' ? 'Success' : tx.status;
@@ -86,15 +89,33 @@ class ReceiptPage extends StatelessWidget {
                   color: Colors.grey.shade200,
                   borderRadius: BorderRadius.circular(18),
                 ),
-                child: Stack(
-                  children: [
+                child:
                     Padding(
                       padding: const EdgeInsets.all(16),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('Transaction Summary',
-                              style: TextStyle(color: Colors.grey, fontSize: 16)),
+                          Row(
+                            children: [
+                              const Text('Transaction Summary',
+                                  style: TextStyle(
+                                      color: Colors.grey, fontSize: 16)),
+                              const Spacer(),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 2),
+                                decoration: BoxDecoration(
+                                  border: Border.all(color: Colors.red),
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                                child: const Text('DEMO',
+                                    style: TextStyle(
+                                        color: Colors.red,
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.bold)),
+                              ),
+                            ],
+                          ),
                           const SizedBox(height: 14),
                           Text.rich(
                             TextSpan(
@@ -119,9 +140,22 @@ class ReceiptPage extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 20),
-                          const Center(
-                            child: Icon(FontAwesomeIcons.qrcode,
-                                size: 150, color: Colors.black87),
+                          Center(
+                            child: Container(
+                              color: Colors.white,
+                              padding: const EdgeInsets.all(8),
+                              child: QrImageView(
+                                data: _qrData,
+                                version: QrVersions.auto,
+                                size: 190,
+                                backgroundColor: Colors.white,
+                                errorCorrectionLevel: QrErrorCorrectLevel.H,
+                                embeddedImage:
+                                    const AssetImage('images/cbebirr.png'),
+                                embeddedImageStyle: const QrEmbeddedImageStyle(
+                                    size: Size(42, 42)),
+                              ),
+                            ),
                           ),
                           const SizedBox(height: 20),
                           Row(
@@ -139,7 +173,7 @@ class ReceiptPage extends StatelessWidget {
                                     Text('CBEBirr demo app',
                                         style: TextStyle(
                                             fontSize: 17, color: Colors.black54)),
-                                    Text('Practice app - no real money moved',
+                                    Text('Demo receipt - no real money moved',
                                         style: TextStyle(
                                             fontSize: 12, color: Colors.grey)),
                                   ],
@@ -150,27 +184,6 @@ class ReceiptPage extends StatelessWidget {
                         ],
                       ),
                     ),
-                    // DEMO watermark so this can never pass as a real receipt
-                    Positioned.fill(
-                      child: IgnorePointer(
-                        child: Center(
-                          child: Transform.rotate(
-                            angle: -0.5,
-                            child: Text(
-                              'DEMO\nNOT A REAL\nTRANSACTION',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontSize: 44,
-                                fontWeight: FontWeight.w900,
-                                color: Colors.red.withOpacity(0.18),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
               ),
             ),
           ),
