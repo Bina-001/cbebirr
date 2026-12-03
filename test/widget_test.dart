@@ -4,22 +4,26 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('Home renders and Send Money opens form', (tester) async {
+  testWidgets('PIN unlocks, Send Money opens form', (tester) async {
     tester.view.physicalSize = const Size(1080, 2200);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(const MyApp());
     await tester.pump();
+    expect(find.text('Enter your PIN'), findsOneWidget);
 
-    expect(find.text('CBEBirr'), findsOneWidget);
+    for (final d in ['1', '2', '3', '4']) {
+      await tester.tap(find.text(d));
+      await tester.pump();
+    }
+    await tester.pump(const Duration(seconds: 1));
+
     expect(find.text('Send Money'), findsOneWidget);
-
     await tester.tap(find.text('Send Money'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 1));
     expect(find.text('Confirm'), findsOneWidget);
 
-    // Dispose the tree so carousel/typewriter timers are cancelled.
     await tester.pumpWidget(const SizedBox());
   });
 

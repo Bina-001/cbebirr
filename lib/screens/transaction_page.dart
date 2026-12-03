@@ -2,6 +2,7 @@ import 'package:cbebirrbybr7/constants.dart';
 import 'package:cbebirrbybr7/l10n/strings.dart';
 import 'package:cbebirrbybr7/models/action_spec.dart';
 import 'package:cbebirrbybr7/screens/lucky_draw_page.dart';
+import 'package:cbebirrbybr7/screens/receipt_page.dart';
 import 'package:cbebirrbybr7/state/app_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -138,19 +139,8 @@ class _TransactionPageState extends State<TransactionPage> {
     );
     setState(() => _busy = false);
 
-    await showDialog<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        icon: const Icon(Icons.check_circle, color: Colors.green, size: 48),
-        title: Text(tx.status == 'Completed' ? 'Successful' : tx.status),
-        content: Text(
-          '${spec.label}\nETB ${formatMoney(amount)}\n${tx.detail}\n\nRef: ${tx.ref}',
-          textAlign: TextAlign.center,
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('OK')),
-        ],
-      ),
+    await Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => ReceiptPage(tx: tx)),
     );
     if (mounted) Navigator.pop(context);
   }

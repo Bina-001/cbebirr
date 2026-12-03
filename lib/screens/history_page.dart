@@ -1,5 +1,6 @@
 import 'package:cbebirrbybr7/constants.dart';
 import 'package:cbebirrbybr7/l10n/strings.dart';
+import 'package:cbebirrbybr7/screens/receipt_page.dart';
 import 'package:cbebirrbybr7/state/app_state.dart';
 import 'package:flutter/material.dart';
 
@@ -46,6 +47,9 @@ class HistoryPage extends StatelessWidget {
                   '${tx.detail}\n${formatDate(tx.date)} • ${tx.status}',
                 ),
                 isThreeLine: true,
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => ReceiptPage(tx: tx)),
+                ),
                 trailing: Text(
                   '$sign${formatMoney(tx.amount)}',
                   style: TextStyle(color: color, fontWeight: FontWeight.bold),

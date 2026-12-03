@@ -12,3 +12,5 @@ const List<String> kBanks = [
   'Nib International Bank',
   'Oromia Bank',
 ];
+
+const String kDemoUser = 'Biruk (Demo User)';
